@@ -17,7 +17,7 @@ topics:
 
 screenshots:
   - description: Flutter Islamic Icons v2.0.0 showcase featuring paired Regular and Solid icons.
-    path: doc/showcase.png
+    path: example/showcase.png
   - description: Interactive Material 3 light gallery with search and category filters.
     path: example/screen1.png
   - description: Dark mode gallery and icon inspector with instant Dart snippet copy.
