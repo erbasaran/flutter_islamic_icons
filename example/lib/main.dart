@@ -1,68 +1,56 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 
 import 'all_icons_page.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const IslamicIconsExampleApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class IslamicIconsExampleApp extends StatefulWidget {
+  const IslamicIconsExampleApp({super.key});
+
+  @override
+  State<IslamicIconsExampleApp> createState() => _IslamicIconsExampleAppState();
+}
+
+class _IslamicIconsExampleAppState extends State<IslamicIconsExampleApp> {
+  ThemeMode _themeMode = ThemeMode.light;
+
+  void _toggleTheme() {
+    setState(() {
+      _themeMode =
+          _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    const seedColor = Color(0xFF0B5D3F);
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Islamic Icons',
+      themeMode: _themeMode,
       theme: ThemeData(
-          primarySwatch: Colors.blue,
-          appBarTheme: const AppBarTheme(centerTitle: true)),
-      home: const MyHomePage(),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("Flutter Islamic Icons"),
-      ),
-      body: Container(
-        width: MediaQuery.of(context).size.width,
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Icon(FlutterIslamicIcons.solidAllah, size: 80),
-            MaterialButton(
-                color: Colors.blue,
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const AllIconsPage()),
-                  );
-                },
-                child: const Text("All Icons",
-                    style: TextStyle(color: Colors.white)))
-          ],
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: seedColor,
+          brightness: Brightness.light,
         ),
+        appBarTheme: const AppBarTheme(centerTitle: false),
+      ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: seedColor,
+          brightness: Brightness.dark,
+        ),
+        appBarTheme: const AppBarTheme(centerTitle: false),
+      ),
+      home: AllIconsPage(
+        isDarkMode: _themeMode == ThemeMode.dark,
+        onToggleTheme: _toggleTheme,
       ),
     );
   }

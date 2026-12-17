@@ -1,30 +1,45 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:example/main.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter_islamic_icons/catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:example/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('displays Islamic icons gallery, search, inspector, and showcase',
+      (tester) async {
+    await tester.pumpWidget(const IslamicIconsExampleApp());
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Flutter Islamic Icons'), findsOneWidget);
+    expect(find.byIcon(FlutterIslamicIcons.kaaba), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Search using Arabic/English/Turkish keyword
+    await tester.enterText(find.byType(SearchBar), 'halal');
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byIcon(FlutterIslamicIcons.halal), findsOneWidget);
+    expect(find.byIcon(FlutterIslamicIcons.solidHalal), findsOneWidget);
+
+    // Tap card to open detail sheet
+    await tester.tap(find.byIcon(FlutterIslamicIcons.halal));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Halal (Arabic)'), findsOneWidget);
+    expect(find.text('Copy'), findsNWidgets(2));
+
+    // Close bottom sheet and switch to UI Showcase tab
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('UI Showcase'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Prayer Times Card'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Quran Reader Toolbar'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Quran Reader Toolbar'), findsOneWidget);
   });
 }

@@ -1,16 +1,21 @@
-# example
+# flutter_islamic_icons Example App
 
-A new Flutter project.
+Interactive Material 3 example application showcasing all **376 icons**
+(**188 Regular & Solid pairs**) included in `flutter_islamic_icons`.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Instant multilingual search (English, Arabic transliteration, Turkish).
+- 11 semantic Islamic category filter chips.
+- Paired / Regular / Solid preview modes and adjustable icon size slider.
+- Icon inspector bottom sheet with codepoint details and one-tap Dart snippet copy.
+- Real-world UI showcase demonstrating `IslamicIcon.toggle(...)`, Prayer Times, Quran Reader controls, and Halal / Charity cards.
+- Light & Dark Material 3 themes.
 
-A few resources to get you started if this is your first Flutter project:
+## Running
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+cd example
+flutter pub get
+flutter run
+```

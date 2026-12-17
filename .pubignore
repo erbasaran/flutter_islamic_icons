@@ -1,0 +1,18 @@
+# Build & tool caches
+build/
+.dart_tool/
+coverage/
+doc/api/
+pubspec.lock
+example/build/
+example/.dart_tool/
+example/pubspec.lock
+
+# IDE, OS & Python tooling artifacts
+.DS_Store
+.idea/
+*.iml
+.vscode/
+.venv/
+__pycache__/
+*.pyc

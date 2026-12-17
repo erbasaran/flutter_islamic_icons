@@ -1,22 +1,40 @@
 name: flutter_islamic_icons
-description: Add color to your projects with dozens of beautiful Islamic icons.
-version: 1.0.2
+description: >-
+  A comprehensive, tree-shakeable collection of 376 crisp Islamic icons
+  (188 Regular & 188 Solid pairs) with matching SVG sources and a TrueType
+  icon font for Flutter.
+version: 2.0.0
 homepage: https://erbasaran.com
 repository: https://github.com/erbasaran/flutter_islamic_icons
 issue_tracker: https://github.com/erbasaran/flutter_islamic_icons/issues
 
+topics:
+  - icons
+  - islamic
+  - muslim
+  - ui
+  - font
+
+screenshots:
+  - description: Flutter Islamic Icons v2.0.0 showcase featuring paired Regular and Solid icons.
+    path: doc/showcase.png
+  - description: Interactive Material 3 light gallery with search and category filters.
+    path: example/screen1.png
+  - description: Dark mode gallery and icon inspector with instant Dart snippet copy.
+    path: example/screen2.png
+
 environment:
-  sdk: '>=2.18.1 <3.0.0'
-  flutter: ">=1.17.0"
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
 
 dependencies:
   flutter:
     sdk: flutter
 
 dev_dependencies:
+  flutter_lints: ^5.0.0
   flutter_test:
     sdk: flutter
-  flutter_lints: ^2.0.0
 
 flutter:
   fonts:

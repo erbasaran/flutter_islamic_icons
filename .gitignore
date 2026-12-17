@@ -1,0 +1,17 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+coverage/
+doc/api/
+
+# IDE & OS
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# Python tooling virtual environments
+.venv/
+__pycache__/
+*.pyc
