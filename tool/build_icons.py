@@ -23,6 +23,7 @@ import io
 import json
 import os
 import re
+import shutil
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -42,6 +43,9 @@ SVG_SOLID_DIR = REPO_ROOT / "assets" / "svg" / "solid"
 OUTPUT_TTF = REPO_ROOT / "assets" / "fonts" / "IslamicIcons.ttf"
 OUTPUT_ICONS_DART = REPO_ROOT / "lib" / "src" / "flutter_islamic_icons_data.dart"
 OUTPUT_CATALOG_DART = REPO_ROOT / "lib" / "src" / "islamic_icons_catalog.dart"
+DOCS_DIR = REPO_ROOT / "docs"
+DOCS_FONT = DOCS_DIR / "fonts" / "IslamicIcons.ttf"
+DOCS_DATA_JS = DOCS_DIR / "icons-data.js"
 
 UNITS_PER_EM = 1024
 VIEWBOX_SIZE = 24.0
@@ -651,6 +655,56 @@ def render_contact_sheet(manifest: List[dict], out_dir: Path) -> List[Path]:
     return saved
 
 
+CATEGORY_META = {
+    "sacredPlaces": ("Sacred Places", "0xe810"),
+    "prayerAndWorship": ("Prayer & Worship", "0xe817"),
+    "prayerTimes": ("Prayer Times", "0xe886"),
+    "quranAndKnowledge": ("Quran & Knowledge", "0xe89a"),
+    "dhikrAndTasbih": ("Dhikr & Tasbih", "0xe84a"),
+    "ramadanAndEid": ("Ramadan & Eid", "0xe8b8"),
+    "charityAndHalal": ("Charity & Halal", "0xe95c"),
+    "hajjAndUmrah": ("Hajj & Umrah", "0xe8e2"),
+    "peopleAndCommunity": ("People & Community", "0xe811"),
+    "symbolsAndCalligraphy": ("Calligraphy", "0xe803"),
+    "qurbanAndNature": ("Qurban & Nature", "0xe902"),
+}
+
+
+def sync_docs_assets(manifest: List[dict]) -> None:
+    """Keep the static GitHub Pages explorer under docs/ synced with compiled assets."""
+    if not DOCS_DIR.exists():
+        return
+
+    DOCS_FONT.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(OUTPUT_TTF, DOCS_FONT)
+
+    categories = []
+    for cat_id, cat_name in CATEGORY_ENUM_ORDER:
+        short_name, icon_cp = CATEGORY_META[cat_id]
+        categories.append(
+            {
+                "id": cat_id,
+                "name": cat_name,
+                "shortName": short_name,
+                "icon": icon_cp,
+            }
+        )
+
+    payload = {
+        "version": FONT_VERSION,
+        "packageName": FONT_PACKAGE,
+        "repository": "https://github.com/erbasaran/flutter_islamic_icons",
+        "pubUrl": "https://pub.dev/packages/flutter_islamic_icons",
+        "categories": categories,
+        "icons": manifest,
+    }
+    js_source = (
+        "// GENERATED FROM tool/icons_manifest.json — DO NOT EDIT BY HAND.\n"
+        f"window.ISLAMIC_ICONS_DATA = {json.dumps(payload, ensure_ascii=False, separators=(',', ':'))};\n"
+    )
+    DOCS_DATA_JS.write_text(js_source, encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build IslamicIcons.ttf and Dart sources from SVGs.")
     parser.add_argument("--sheets", type=Path, default=None, help="Optional directory to render verification PNG sheets.")
@@ -664,10 +718,13 @@ def main() -> int:
     validate_manifest(manifest)
     cmap = build_ttf(manifest)
     generate_dart_files(manifest)
+    sync_docs_assets(manifest)
 
     print(f"Built {OUTPUT_TTF} ({len(cmap)} glyphs, {OUTPUT_TTF.stat().st_size:,} bytes)")
     print(f"Generated {OUTPUT_ICONS_DART}")
     print(f"Generated {OUTPUT_CATALOG_DART}")
+    if DOCS_DIR.exists():
+        print(f"Synced {DOCS_FONT} and {DOCS_DATA_JS}")
 
     if args.sheets is not None:
         sheets = render_contact_sheet(manifest, args.sheets)

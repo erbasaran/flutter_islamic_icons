@@ -1,6 +1,7 @@
 # flutter_islamic_icons
 
 [![pub package](https://img.shields.io/pub/v/flutter_islamic_icons.svg)](https://pub.dev/packages/flutter_islamic_icons)
+[![Live Icon Explorer](https://img.shields.io/badge/Icon%20Explorer-GitHub%20Pages-0E4D37.svg)](https://erbasaran.github.io/flutter_islamic_icons/)
 [![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue.svg)](LICENSE)
 
 A comprehensive, production-grade collection of **376 Islamic icons** (**188 concepts**, every single one available in both **Regular** outline and **Solid** filled styles) for Flutter.

@@ -3,6 +3,7 @@ build/
 .dart_tool/
 coverage/
 doc/api/
+docs/
 pubspec.lock
 example/build/
 example/.dart_tool/
